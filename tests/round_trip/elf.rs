@@ -510,3 +510,11 @@ fn xtensa_debug_relocations() {
     assert_eq!(map.relocate(8, 0xffff_ffff), 0x24);
     assert_eq!(map.relocate(12, 0x1234), 0x1234);
 }
+
+#[test]
+fn relative_relocation_section_type() {
+    let encoder =
+        object::write::elf::Encoder::new(Endianness::Little, true, object::elf::EM_X86_64);
+    let section = encoder.relative_relocation_section_header();
+    assert_eq!(section.sh_type, object::elf::SHT_RELR);
+}
